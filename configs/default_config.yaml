@@ -1,0 +1,52 @@
+# VRVideoStitching Configuration
+# 默认配置文件
+
+# 相机配置
+cameras:
+  count: 2                    # 相机数量
+  capture_width: 2048         # 采集宽度
+  capture_height: 1536        # 采集高度
+  fps: 30                     # 帧率
+
+# 各相机参数 (可根据实际相机数量扩展)
+camera_params:
+  - id: 0
+    device: "/dev/video0"     # 设备路径 (Linux) 或 索引号
+    fov: 190                  # 视场角 (度)
+    center_x: 1022            # 鱼眼圆心 X
+    center_y: 750             # 鱼眼圆心 Y
+    radius: 525               # 鱼眼半径
+    rotation: 0               # 旋转角度 (度)
+
+  - id: 1
+    device: "/dev/video40"
+    fov: 190
+    center_x: 1004
+    center_y: 810
+    radius: 519
+    rotation: 180
+
+# 输出配置
+output:
+  width: 2160                 # 输出宽度
+  height: 1080                # 输出高度
+  format: "equirectangular"   # 输出格式: equirectangular, cubemap
+
+# 拼接配置
+stitching:
+  method: "lut"               # lut: 查找表, realtime: 实时计算
+  blend_width: 50             # 融合带宽度 (像素)
+  blend_type: "linear"        # 融合类型: linear, multiband, feather
+  seam_finder: "none"         # 接缝查找: none, dp, voronoi
+
+# GPU 加速
+gpu:
+  enabled: true               # 是否启用GPU
+  backend: "cuda"             # cuda, opencl, cpu
+  device_id: 0
+
+# 调试选项
+debug:
+  show_preview: true          # 显示预览
+  save_intermediate: false    # 保存中间结果
+  log_level: "INFO"           # DEBUG, INFO, WARNING, ERROR

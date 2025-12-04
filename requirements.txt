@@ -1,0 +1,25 @@
+# VRVideoStitching 依赖
+
+# 核心依赖
+numpy>=1.20.0
+opencv-python>=4.5.0
+opencv-contrib-python>=4.5.0  # 可选，用于高级特征检测
+
+# 配置文件解析
+PyYAML>=5.4.0
+
+# 科学计算 (可选，用于高级算法)
+scipy>=1.7.0
+
+# GPU加速 (可选)
+# 如果需要CUDA支持，需要安装opencv-python-headless并编译支持CUDA的OpenCV
+# cupy>=10.0.0  # 可选，用于更灵活的GPU计算
+
+# 可视化和调试 (可选)
+matplotlib>=3.4.0
+
+# 开发依赖
+pytest>=6.0.0
+pytest-cov>=2.0.0
+black>=21.0
+flake8>=3.9.0
